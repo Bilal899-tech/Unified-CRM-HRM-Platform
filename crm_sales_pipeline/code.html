@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Kinetic CRM - Sales Pipeline</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .active-stage-indicator {
+            position: relative;
+        }
+        .active-stage-indicator::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background-color: #ff6b00;
+            border-radius: 99px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#e2e2e5",
+                        "on-tertiary-fixed": "#001849",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9ff",
+                        "secondary": "#5d5e61",
+                        "on-secondary-container": "#636467",
+                        "on-tertiary-container": "#002b76",
+                        "outline": "#8e7164",
+                        "surface": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "tertiary-fixed": "#dae1ff",
+                        "primary-container": "#ff6b00",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#003fa4",
+                        "tertiary": "#0054d6",
+                        "on-secondary-fixed-variant": "#454749",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-variant": "#d3e4fe",
+                        "on-surface-variant": "#5a4136",
+                        "on-primary-fixed-variant": "#7a3000",
+                        "surface-tint": "#a04100",
+                        "on-primary-container": "#572000",
+                        "primary": "#a04100",
+                        "tertiary-fixed-dim": "#b3c5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#ffb693",
+                        "on-primary-fixed": "#351000",
+                        "surface-container": "#e5eeff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "inverse-primary": "#ffb693",
+                        "outline-variant": "#e2bfb0",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#ffdbcc",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-container": "#6c94ff",
+                        "secondary-fixed": "#e2e2e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "12px",
+                        "stack-lg": "24px",
+                        "stack-sm": "4px",
+                        "base": "8px",
+                        "container-padding": "16px",
+                        "gutter": "12px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 left-0 right-0 z-40 bg-surface dark:bg-surface-container-low border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center w-full px-container-padding h-14">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a modern business executive with a friendly expression. The lighting is bright and high-key, typical of a corporate light-mode UI. The background is a soft-focus office environment with clean whites and subtle orange accents to match the Kinetic CRM branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5E6R98y91SfovJa7UGSt4B3ZruOdM9BiG2A6ycZNPf99a9ci7EFFGwBshyyWU57ok-cJaIvQkIFYkHp3XtPbmz12GCnvFFmMO4gGjDKm6bHWliplPFtK6nNttgaRXYeSnYmvA60atq_Tbg1iXC34rVSOz0DCmWycOT7fsLIDGj5jHoJtFaghqh77sZqxxY-9kHTTYw895swoXEY0wY4g9koCOhRUKXKC60-hOQMmYim_P1p12SFw9C605bvGrAwYLhDhjFry64Uav"/>
+</div>
+<h1 class="font-headline-sm text-headline-sm-mobile font-bold text-primary dark:text-primary-fixed-dim">Kinetic CRM</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 transition-all duration-200 active:scale-95 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-full">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed-dim">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-14 px-container-padding">
+<!-- Search & Filter Area -->
+<section class="mt-6 flex flex-col gap-4">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface-container-low border-none rounded-xl text-body-md focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search deals..." type="text"/>
+</div>
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-background">Sales Pipeline</h2>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-outline-variant text-label-sm font-label-sm text-secondary">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter
+                    </button>
+</div>
+</div>
+</section>
+<!-- Pipeline Stages Tabs -->
+<section class="mt-4 -mx-container-padding">
+<div class="flex overflow-x-auto hide-scrollbar px-container-padding gap-6 border-b border-outline-variant/30">
+<button class="pb-3 text-label-lg font-label-lg whitespace-nowrap active-stage-indicator text-primary-container">Lead (12)</button>
+<button class="pb-3 text-label-lg font-label-lg whitespace-nowrap text-secondary">Qualified (8)</button>
+<button class="pb-3 text-label-lg font-label-lg whitespace-nowrap text-secondary">Proposal (5)</button>
+<button class="pb-3 text-label-lg font-label-lg whitespace-nowrap text-secondary">Won (22)</button>
+</div>
+</section>
+<!-- Deal Cards Grid (Asymmetric/Bento-ish feel on mobile) -->
+<section class="mt-6 flex flex-col gap-4">
+<!-- Summary Stats Card (Bento Style) -->
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-primary-container/10 p-4 rounded-2xl border border-primary-container/20">
+<p class="text-label-sm text-on-primary-container uppercase tracking-wider">Total Value</p>
+<p class="font-headline-md text-headline-md text-primary">$428.5k</p>
+</div>
+<div class="bg-surface-container p-4 rounded-2xl border border-outline-variant/20 flex flex-col justify-between">
+<p class="text-label-sm text-secondary uppercase tracking-wider">Velocity</p>
+<div class="flex items-center gap-1 text-green-600">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span class="font-label-lg text-label-lg">+12%</span>
+</div>
+</div>
+</div>
+<!-- List of Deals -->
+<div class="flex flex-col gap-3">
+<!-- Deal Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/50 shadow-sm transition-transform active:scale-[0.98]">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Global Tech Inc.</h3>
+<p class="text-body-md text-secondary mt-0.5">Enterprise Cloud Migration</p>
+</div>
+<span class="bg-primary-container/10 text-primary px-2.5 py-1 rounded-full text-label-sm font-label-sm">
+                            Lead
+                        </span>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div class="flex flex-col gap-1">
+<span class="text-label-sm text-secondary uppercase text-[10px]">Expected Value</span>
+<span class="font-headline-sm text-headline-sm text-primary">$85,000</span>
+</div>
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="text-label-sm">Oct 24</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="mt-4 w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[25%] rounded-full"></div>
+</div>
+</div>
+<!-- Deal Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/50 shadow-sm transition-transform active:scale-[0.98]">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Stellar Logistics</h3>
+<p class="text-body-md text-secondary mt-0.5">Fleet Management CRM</p>
+</div>
+<span class="bg-primary-container/10 text-primary px-2.5 py-1 rounded-full text-label-sm font-label-sm">
+                            Lead
+                        </span>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div class="flex flex-col gap-1">
+<span class="text-label-sm text-secondary uppercase text-[10px]">Expected Value</span>
+<span class="font-headline-sm text-headline-sm text-primary">$124,500</span>
+</div>
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="text-label-sm">Nov 12</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="mt-4 w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[15%] rounded-full"></div>
+</div>
+</div>
+<!-- Deal Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/50 shadow-sm transition-transform active:scale-[0.98]">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Nova Retail</h3>
+<p class="text-body-md text-secondary mt-0.5">POS Integration Project</p>
+</div>
+<span class="bg-primary-container/10 text-primary px-2.5 py-1 rounded-full text-label-sm font-label-sm">
+                            Lead
+                        </span>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div class="flex flex-col gap-1">
+<span class="text-label-sm text-secondary uppercase text-[10px]">Expected Value</span>
+<span class="font-headline-sm text-headline-sm text-primary">$45,000</span>
+</div>
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="text-label-sm">Dec 05</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="mt-4 w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[40%] rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB: Add Deal -->
+<button class="fixed bottom-20 right-6 w-14 h-14 bg-primary-container text-on-primary text-on-primary shadow-xl rounded-2xl flex items-center justify-center transition-transform active:scale-90 z-40">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 pb-safe px-2 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md border-t border-outline-variant dark:border-outline shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-50 rounded-t-xl">
+<!-- Deals Tab (Active) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-primary-container/20 rounded-xl px-3 py-1 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-weight="fill">handshake</span>
+<span class="font-label-sm text-label-sm">Deals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim transition-transform active:scale-90 hover:text-primary dark:hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-sm text-label-sm">Contacts</span>
+</a>
+<!-- Portal Tab -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim transition-transform active:scale-90 hover:text-primary dark:hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">apps</span>
+<span class="font-label-sm text-label-sm">Portal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim transition-transform active:scale-90 hover:text-primary dark:hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-sm text-label-sm">Activities</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim transition-transform active:scale-90 hover:text-primary dark:hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for stage switching
+        const stageButtons = document.querySelectorAll('section button.whitespace-nowrap');
+        stageButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                stageButtons.forEach(b => {
+                    b.classList.remove('active-stage-indicator', 'text-primary-container');
+                    b.classList.add('text-secondary');
+                });
+                btn.classList.add('active-stage-indicator', 'text-primary-container');
+                btn.classList.remove('text-secondary');
+            });
+        });
+
+        // Add Deal click effect
+        const fab = document.querySelector('.fixed.bottom-20');
+        fab.addEventListener('click', () => {
+            console.log('Opening Add Deal flow...');
+        });
+    </script>
+</body></html>

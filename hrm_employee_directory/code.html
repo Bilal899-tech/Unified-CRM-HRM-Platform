@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#e2e2e5",
+                      "on-tertiary-fixed": "#001849",
+                      "error-container": "#ffdad6",
+                      "background": "#f8f9ff",
+                      "secondary": "#5d5e61",
+                      "on-secondary-container": "#636467",
+                      "on-tertiary-container": "#002b76",
+                      "outline": "#8e7164",
+                      "surface": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "on-background": "#0b1c30",
+                      "tertiary-fixed": "#dae1ff",
+                      "primary-container": "#ff6b00",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#003fa4",
+                      "tertiary": "#0054d6",
+                      "on-secondary-fixed-variant": "#454749",
+                      "on-surface": "#0b1c30",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-variant": "#d3e4fe",
+                      "on-surface-variant": "#5a4136",
+                      "on-primary-fixed-variant": "#7a3000",
+                      "surface-tint": "#a04100",
+                      "on-primary-container": "#572000",
+                      "primary": "#a04100",
+                      "tertiary-fixed-dim": "#b3c5ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#ffb693",
+                      "on-primary-fixed": "#351000",
+                      "surface-container": "#e5eeff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-bright": "#f8f9ff",
+                      "secondary-fixed-dim": "#c6c6c9",
+                      "inverse-primary": "#ffb693",
+                      "outline-variant": "#e2bfb0",
+                      "on-error-container": "#93000a",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "surface-dim": "#cbdbf5",
+                      "on-secondary-fixed": "#1a1c1e",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#ffdbcc",
+                      "surface-container-low": "#eff4ff",
+                      "tertiary-container": "#6c94ff",
+                      "secondary-fixed": "#e2e2e5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "12px",
+                      "stack-lg": "24px",
+                      "stack-sm": "4px",
+                      "base": "8px",
+                      "container-padding": "16px",
+                      "gutter": "12px"
+              },
+              "fontFamily": {
+                      "label-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Hanken Grotesk"],
+                      "headline-sm": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "label-lg": ["14px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Top Navigation Bar (Shared Component) -->
+<header class="bg-surface dark:bg-surface-container-low text-primary dark:text-primary-fixed-dim border-b border-outline-variant dark:border-outline shadow-sm docked full-width top-0 z-40 flex justify-between items-center w-full px-container-padding h-14 sticky">
+<div class="flex items-center gap-3">
+<button class="transition-all duration-200 active:scale-95 text-secondary" onclick="window.history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile font-bold text-primary dark:text-primary-fixed-dim">Kinetic CRM</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary hover:bg-surface-container-high dark:hover:bg-inverse-surface p-2 rounded-full cursor-pointer transition-all">notifications</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img alt="user_profile_photo" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate executive with a friendly expression. The lighting is soft and studio-quality, emphasizing a high-productivity and clean professional environment. The background is a soft-focus office setting with Kinetic Orange accents, consistent with a modern light-mode CRM interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj9l0i71CbO0TtbG8ddkpVu4qcTHJ_7914PtUhvL-4u11sClKlri5syIZZv7dLeJ6vHK31FUONVOFwIM0cKNHVwh2jdTzbihq1_WtumblhaVydYKYMtHXMqbiGhkuJQ3q8OdtShqXJ4T_3xQDl7OgX_QUIgQOLHdpD4M-L6odw4NLdZQ2Fyl1BF4pJZvnP6wudPVU41xhM4kd6uvmxDeqDDcM2wekZJnQ8r1-j3ahUeFed2Rs97D7vHpCkTKpm7mdN-09IdRobmWSp"/>
+</div>
+</div>
+</header>
+<main class="flex-grow px-container-padding py-6 max-w-7xl mx-auto w-full mb-20">
+<!-- Header Section -->
+<div class="mb-8">
+<h2 class="font-headline-lg text-headline-lg-mobile text-on-surface mb-2">Team Directory</h2>
+<p class="font-body-md text-secondary">Manage and connect with your team across all departments.</p>
+</div>
+<!-- Search and Filter Bar -->
+<div class="flex flex-col md:flex-row gap-4 mb-8">
+<div class="flex-grow relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-all" placeholder="Search by name, role, or department..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-secondary font-label-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">filter_list</span>
+<span>Filter</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-secondary font-label-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">sort</span>
+<span>Sort</span>
+</button>
+</div>
+</div>
+<!-- Directory Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Employee Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-sm">
+<img alt="employee_photo" class="w-full h-full object-cover" data-alt="Close up portrait of a young professional man with short dark hair and a confident smile. He is wearing a minimalist charcoal sweater. The background is a clean, bright studio environment with warm ambient lighting, fitting the high-contrast professional aesthetic of a modern HRM dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwA_hABU3nMBaHJgWu36vnTCIDll0pj3Q6HczMA5XqB8nYy9LLpqtxFayko80Qvco5a2NnZN53v7OqfV5Nfee5guFH4rEFVEPiDHBlh8cSmnKe9uebD9jtECSxKWxKpiV3n-R-QxCbnWC-0NeHGtXA5mAW7T2ANznfCR_vS-XiSy03zEQE3KJKF_bm01hJAeTaYGhQdGG2qlBBTly6nVSgUN7oSjmXN0OMQ6BPucA1ztV-qFInjGsFERBOwMhnHPoi4g4Y3HmwizxD"/>
+</div>
+<span class="bg-green-100 text-green-700 font-label-sm px-3 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600"></span>
+                        Active
+                    </span>
+</div>
+<div class="mb-6">
+<h3 class="font-headline-sm text-on-surface mb-1">Alex Sterling</h3>
+<p class="font-body-md text-primary font-semibold mb-2">Senior Lead Engineer</p>
+<div class="flex items-center gap-2 text-secondary font-label-sm">
+<span class="material-symbols-outlined text-[18px]">domain</span>
+<span>Engineering</span>
+</div>
+</div>
+<div class="flex gap-3 pt-4 border-t border-outline-variant">
+<button class="flex-grow py-2.5 bg-primary-container text-on-primary-container font-label-lg rounded-lg hover:brightness-110 active:scale-[0.98] transition-all">View Profile</button>
+<button class="px-3 py-2.5 border border-outline-variant rounded-lg text-secondary hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">mail</span>
+</button>
+</div>
+</div>
+<!-- Employee Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-sm">
+<img alt="employee_photo" class="w-full h-full object-cover" data-alt="Portrait of a female professional with glasses and blonde hair, wearing a white blouse. The lighting is crisp and modern, set against a background of abstract blurred geometric shapes in soft blue and white tones. The mood is competent, bright, and technically advanced, consistent with a high-velocity CRM workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHFLN6th29CDlti7wEOG7Zq-3AxJu59x3z6bSFkvT2yqObMbBPSNAzl71f2zwQuLWGwxL2rDYjfmssDqN8C6DtYleQVmug7tAZK1S5ywejbWtImeolvqCEuhqOwLPXtMGgh0srm_JKfTMAgXQTIj00p7Lgrz4LCe1U6bDgmUXOAG2-7n73kCJDevXIK5PiAETH5kDrEmwlpKSpLYnelRSpHr27aE_kaxylWnksDV0_riHYHSww6vx_3Zr33uvavgGG_BHrpTkKXqfG"/>
+</div>
+<span class="bg-blue-100 text-blue-700 font-label-sm px-3 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                        Remote
+                    </span>
+</div>
+<div class="mb-6">
+<h3 class="font-headline-sm text-on-surface mb-1">Sarah Jenkins</h3>
+<p class="font-body-md text-primary font-semibold mb-2">Growth Specialist</p>
+<div class="flex items-center gap-2 text-secondary font-label-sm">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span>Marketing</span>
+</div>
+</div>
+<div class="flex gap-3 pt-4 border-t border-outline-variant">
+<button class="flex-grow py-2.5 bg-primary-container text-on-primary-container font-label-lg rounded-lg hover:brightness-110 active:scale-[0.98] transition-all">View Profile</button>
+<button class="px-3 py-2.5 border border-outline-variant rounded-lg text-secondary hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">mail</span>
+</button>
+</div>
+</div>
+<!-- Employee Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-sm">
+<img alt="employee_photo" class="w-full h-full object-cover" data-alt="A medium shot of a male creative director in a professional workspace. He is wearing a modern black turtleneck and has a thoughtful expression. The lighting is natural and sophisticated, coming from high-set office windows. The atmosphere is reliable and creative, aligned with a corporate HRM environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFRBMDvSWmsUlO6TwOWKrgerB9h6UTzonqj9xjNkF5XDh0abkF-E8GF2-Mveb0kW4WQmC-wn9mZzLlSxmvFs5uZao1JZTSOIXwM8JkfdlepAqpW2rYOqva7lIUn9OySBhGdViJHJq44RrPF_2xoVG_0-eqUnxSKuVehtPL7a0FbZ-AQfbdurWA17NSrG9h-lAw695EcmzkcRGAPrpij7hZ2KetZPX_m7T0jD-igqFphQYBtcvw6KE_8EuPQU6S_o4g0EmWfYi7DRyo"/>
+</div>
+<span class="bg-orange-100 text-orange-700 font-label-sm px-3 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-orange-600"></span>
+                        On Leave
+                    </span>
+</div>
+<div class="mb-6">
+<h3 class="font-headline-sm text-on-surface mb-1">Marcus Thorne</h3>
+<p class="font-body-md text-primary font-semibold mb-2">Design Director</p>
+<div class="flex items-center gap-2 text-secondary font-label-sm">
+<span class="material-symbols-outlined text-[18px]">palette</span>
+<span>Product Design</span>
+</div>
+</div>
+<div class="flex gap-3 pt-4 border-t border-outline-variant">
+<button class="flex-grow py-2.5 bg-primary-container text-on-primary-container font-label-lg rounded-lg hover:brightness-110 active:scale-[0.98] transition-all">View Profile</button>
+<button class="px-3 py-2.5 border border-outline-variant rounded-lg text-secondary hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">mail</span>
+</button>
+</div>
+</div>
+<!-- Employee Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-sm">
+<img alt="employee_photo" class="w-full h-full object-cover" data-alt="Professional portrait of a woman with dark curly hair and a kind expression, wearing a navy blazer. The background is a minimalist corporate setting with soft-key lighting and a high-contrast white and slate color palette. The image reflects precision and reliability for a high-performance HR directory screen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV9CzanaUaOgstuCYKOUH778mICKEmQx-5mP7rf_n1bBuwmd545WgKUtvFwqP1yGSIM_St2xwEOka3I5AodBjj0wcX4uw25rZksj9WQgk9lEzrToa32O7IAq8WaZPmBBTeq68Zz5TwxIeWTDu35G2Ku6qkP0TqQT7pYu_WZu7tlrRSt3bcy9bDXO7BzW-1A4phGlZKtXLnquyLnUThOyAmVZSge1RO2TfdUXBxpZdLNibecnLun6VI95okyMqJoSO4DDgqvN2FRkuR"/>
+</div>
+<span class="bg-green-100 text-green-700 font-label-sm px-3 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600"></span>
+                        Active
+                    </span>
+</div>
+<div class="mb-6">
+<h3 class="font-headline-sm text-on-surface mb-1">Elena Rodriguez</h3>
+<p class="font-body-md text-primary font-semibold mb-2">Account Executive</p>
+<div class="flex items-center gap-2 text-secondary font-label-sm">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Sales</span>
+</div>
+</div>
+<div class="flex gap-3 pt-4 border-t border-outline-variant">
+<button class="flex-grow py-2.5 bg-primary-container text-on-primary-container font-label-lg rounded-lg hover:brightness-110 active:scale-[0.98] transition-all">View Profile</button>
+<button class="px-3 py-2.5 border border-outline-variant rounded-lg text-secondary hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">mail</span>
+</button>
+</div>
+</div>
+<!-- Employee Card 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-sm">
+<img alt="employee_photo" class="w-full h-full object-cover" data-alt="Corporate headshot of a smiling man with a beard and business casual attire. He is positioned in a bright, modern office with blurred plants in the background. The lighting is clean and professional, focusing on a friendly yet focused demeanor. The colors are dominated by warm whites and subtle Kinetic Orange tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3uZQM7Oay9fAc9e_rzTFvUrpNKm67X7QMkbCEXVw9Tb9JX3VVPVNRZENQwc2k7Yf02TwhutXG93H4GIU4BoViuVDt88BwQbNkV_0Or97ZcrwO9XRTsVnBD968BW9VLnHdwefAawUKCx-16HQkxDRX37clkqyyiKEGzd-0omKMMgeKEUDTdgDO4tXr79BWmRqY4xFDaAWwR7-IS8YER7KoI3MI8IflpMCzQzoTtkXWpP4MDDtZujwxL0jl0aXs1yXd6LkEDET4ptaI"/>
+</div>
+<span class="bg-green-100 text-green-700 font-label-sm px-3 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600"></span>
+                        Active
+                    </span>
+</div>
+<div class="mb-6">
+<h3 class="font-headline-sm text-on-surface mb-1">Liam O'Neill</h3>
+<p class="font-body-md text-primary font-semibold mb-2">Systems Architect</p>
+<div class="flex items-center gap-2 text-secondary font-label-sm">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span>Engineering</span>
+</div>
+</div>
+<div class="flex gap-3 pt-4 border-t border-outline-variant">
+<button class="flex-grow py-2.5 bg-primary-container text-on-primary-container font-label-lg rounded-lg hover:brightness-110 active:scale-[0.98] transition-all">View Profile</button>
+<button class="px-3 py-2.5 border border-outline-variant rounded-lg text-secondary hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">mail</span>
+</button>
+</div>
+</div>
+<!-- Employee Card 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-sm">
+<img alt="employee_photo" class="w-full h-full object-cover" data-alt="Striking portrait of a female leader with a professional and welcoming gaze. She is wearing a modern tailored suit. The lighting is sophisticated and directional, creating depth. The aesthetic is clean-cut and corporate, focusing on clarity and professional momentum in a light-mode layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpWgOCrqLvPX8q3Ho5KAr2TussPoZQksjFtYEiu8Hz2hRrZj-Vh44tw1tMysGQJYy1YYgQl44JPAwzGqq5CfH4XbTSxWbvCACY6GClf5f6v4IbmoHrrdHUIPNrDJSPDROEY5EQ2MBXwQSwQ09RBYZlHfh-djznaABmPPPKEvyXgHfX8qxX0rWFv4XJTE6EYDEzwb6hxZwzmjxXBBTxAo_3rnkzmjsGr6laxrfaTw-4VGZn3JmZ537VrETyj-4Mnr08gDjCdtj-BWqM"/>
+</div>
+<span class="bg-blue-100 text-blue-700 font-label-sm px-3 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                        Remote
+                    </span>
+</div>
+<div class="mb-6">
+<h3 class="font-headline-sm text-on-surface mb-1">Maya Patel</h3>
+<p class="font-body-md text-primary font-semibold mb-2">UX Researcher</p>
+<div class="flex items-center gap-2 text-secondary font-label-sm">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span>Product Design</span>
+</div>
+</div>
+<div class="flex gap-3 pt-4 border-t border-outline-variant">
+<button class="flex-grow py-2.5 bg-primary-container text-on-primary-container font-label-lg rounded-lg hover:brightness-110 active:scale-[0.98] transition-all">View Profile</button>
+<button class="px-3 py-2.5 border border-outline-variant rounded-lg text-secondary hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">mail</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shared Component) -->
+<nav class="bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md text-primary dark:text-primary-fixed-dim border-t border-outline-variant dark:border-outline shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] fixed bottom-0 left-0 w-full flex justify-around items-center h-16 pb-safe px-2 z-50">
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed-dim transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span class="font-label-sm text-label-sm">Deals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed-dim transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-sm text-label-sm">Contacts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-primary-container/20 rounded-xl px-3 py-1 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">apps</span>
+<span class="font-label-sm text-label-sm">Portal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed-dim transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-sm text-label-sm">Activities</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed-dim transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</nav>
+<script>
+        // Simple search interaction placeholder
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('.grid > div').forEach(card => {
+                const name = card.querySelector('h3').textContent.toLowerCase();
+                const role = card.querySelector('p').textContent.toLowerCase();
+                const dept = card.querySelector('.flex.items-center span:last-child').textContent.toLowerCase();
+                
+                if (name.includes(query) || role.includes(query) || dept.includes(query)) {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                } else {
+                    card.style.display = 'none';
+                    card.style.opacity = '0';
+                }
+            });
+        });
+    </script>
+</body></html>

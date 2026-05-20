@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kinetic CRM - Customer Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#e2e2e5",
+                        "on-tertiary-fixed": "#001849",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9ff",
+                        "secondary": "#5d5e61",
+                        "on-secondary-container": "#636467",
+                        "on-tertiary-container": "#002b76",
+                        "outline": "#8e7164",
+                        "surface": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "tertiary-fixed": "#dae1ff",
+                        "primary-container": "#ff6b00",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#003fa4",
+                        "tertiary": "#0054d6",
+                        "on-secondary-fixed-variant": "#454749",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-variant": "#d3e4fe",
+                        "on-surface-variant": "#5a4136",
+                        "on-primary-fixed-variant": "#7a3000",
+                        "surface-tint": "#a04100",
+                        "on-primary-container": "#572000",
+                        "primary": "#a04100",
+                        "tertiary-fixed-dim": "#b3c5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#ffb693",
+                        "on-primary-fixed": "#351000",
+                        "surface-container": "#e5eeff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "inverse-primary": "#ffb693",
+                        "outline-variant": "#e2bfb0",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#ffdbcc",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-container": "#6c94ff",
+                        "secondary-fixed": "#e2e2e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "12px",
+                        "stack-lg": "24px",
+                        "stack-sm": "4px",
+                        "base": "8px",
+                        "container-padding": "16px",
+                        "gutter": "12px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-20">
+<!-- Top AppBar (from JSON guidance) -->
+<header class="bg-surface border-b border-outline-variant shadow-sm docked full-width top-0 z-40 flex justify-between items-center w-full px-container-padding h-14 sticky">
+<div class="flex items-center gap-3">
+<button class="transition-all duration-200 active:scale-95 text-primary" onclick="history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Kinetic CRM</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary-fixed-dim">
+<img alt="User Profile" data-alt="A professional headshot of a corporate executive for a modern CRM dashboard. The lighting is bright and high-key, emphasizing a clean and high-productivity light-mode aesthetic. The individual wears a neutral business outfit against a soft-focus office background with warm orange highlights, matching the kinetic energy of the design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmU5of012VT3bAqtzxiBKBLbI_s1Ifj7IJCccplB4xO_pWtoKZuZAZPl1V72cNKlk1W_a2FfFYYn6DNxbEmVhNM9_Dga2XfiY2iL1tftkpsXTa-tq-eqEgpdxXnDQrWePC7mH6D422sWPd4eTdgGN4OxNZmd1V3oSlk90vGD4zow7KxKoSRfw8iiRbLj41liKiR_iPrSNQIJvtgsXoywGirwQNHxOUPabaxt9DLXKSjS2ZSJyMZEygMqBeDI-FMZ56TFMtJcEOF_v3"/>
+</div>
+</div>
+</header>
+<main class="px-container-padding py-stack-md">
+<!-- Search & Filter Section -->
+<section class="mb-gutter">
+<div class="relative group">
+<div class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-secondary">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border-none rounded-xl shadow-sm ring-1 ring-outline-variant focus:ring-2 focus:ring-primary-container transition-all outline-none font-body-md text-body-md" placeholder="Search contacts..." type="text"/>
+</div>
+<!-- Horizontal Filter Chips -->
+<div class="flex gap-2 mt-4 overflow-x-auto hide-scrollbar">
+<button class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm whitespace-nowrap">All Contacts</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-variant transition-colors">VIP Accounts</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-variant transition-colors">Pending Leads</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-variant transition-colors">New This Week</button>
+</div>
+</section>
+<!-- Directory Content -->
+<div class="grid grid-cols-1 gap-stack-md">
+<!-- Contact Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">
+                        JD
+                    </div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Jane Dawson</h3>
+<p class="font-body-md text-body-md text-secondary">Creative Director, Acme Corp</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-label-sm text-label-sm">Active</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+</div>
+</div>
+<!-- Contact Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">
+                        MR
+                    </div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Marcus Raine</h3>
+<p class="font-body-md text-body-md text-secondary">VP Sales, Global Logistics</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-label-sm text-label-sm">Lead</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+</div>
+</div>
+<!-- Bento Card for Featured Highlight -->
+<div class="grid grid-cols-2 gap-stack-md">
+<div class="bg-primary-container p-4 rounded-xl flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-white text-3xl">trending_up</span>
+<div>
+<p class="text-white font-label-lg text-label-lg">Growth Opportunity</p>
+<p class="text-white/80 font-body-md text-body-md">5 contacts ready for follow-up</p>
+</div>
+</div>
+<div class="bg-surface-container-high p-4 rounded-xl flex flex-col justify-between aspect-square border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-3xl">group_add</span>
+<div>
+<p class="text-on-surface font-label-lg text-label-lg">New Inbound</p>
+<p class="text-secondary font-body-md text-body-md">24 new since yesterday</p>
+</div>
+</div>
+</div>
+<!-- Contact Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="Elena" data-alt="A detailed portrait of a modern business professional, focusing on a clean and bright light-mode aesthetic. The woman is smiling confidently, wearing sleek professional attire. The background is a blurred high-end corporate office with subtle geometric architectural details and warm orange accent lighting, embodying a high-contrast and energetic CRM environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1eBNgeJ8BC75nGHk2MyYeMSyHL7udTGup0c_4wykzplKE9g-D00SHsZIa-sI9oXgUEDiCtwfSXBJkLawdQ2rOF85s0bpqcZuLWEgEVizG19D8RfSNrZofnS7fomeEBdsb-QwjgM9apRPWj26jrKbG2J7AKlEgdWmdZJJc1d1VCFboKGgxUO8nk-A5rAr2kbkPgYSXHWJROLgRgWSNCbdyAS5ySDKwsV9ooSCtFDpCygPLlyBFsc-wS0JaB6eK_aE4N3-bTAvXwgDA"/>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Elena Vance</h3>
+<p class="font-body-md text-body-md text-secondary">Founder, TechPioneer</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-label-sm text-label-sm">Active</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+</div>
+</div>
+<!-- Contact Card 4 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">
+                        SM
+                    </div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Silas Miller</h3>
+<p class="font-body-md text-body-md text-secondary">Operations, BuildRight</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-label-sm text-label-sm">Inactive</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (from JSON guidance) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 pb-safe px-2 bg-surface/80 backdrop-blur-md border-t border-outline-variant shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-50">
+<div class="flex flex-col items-center justify-center text-secondary font-label-sm text-label-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined">handshake</span>
+<span>Deals</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl px-3 py-1 font-label-sm text-label-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Contacts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary font-label-sm text-label-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined">apps</span>
+<span>Portal</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary font-label-sm text-label-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined">event_note</span>
+<span>Activities</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary font-label-sm text-label-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined">menu</span>
+<span>More</span>
+</div>
+</nav>
+<!-- Contextual FAB -->
+<button class="fixed bottom-20 right-6 w-14 h-14 rounded-full bg-primary-container text-white shadow-xl flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined">person_add</span>
+</button>
+<script>
+        // Simple micro-interaction for search bar focus
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+
+        // Toggle Active Filter Chips
+        const filterChips = document.querySelectorAll('.flex.gap-2.mt-4 button');
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                filterChips.forEach(c => {
+                    c.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    c.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+                });
+                chip.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+                chip.classList.add('bg-primary-container', 'text-on-primary-container');
+            });
+        });
+    </script>
+</body></html>
